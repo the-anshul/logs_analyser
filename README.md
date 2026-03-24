@@ -64,4 +64,4 @@ Edit `config.yaml` to customize your security posture:
 ---
 
 ## 🛡️ Credits
-Modernized with ❤️ by **the-cyber-wolf**the-anshul.
+Modernized with ❤️ by **the-cyber-wolf**  the-anshul.
