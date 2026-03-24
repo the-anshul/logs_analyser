@@ -1,0 +1,12 @@
+id: port_scan_detect
+title: Possible Port Scan / Network Reconnaissance
+description: High volume of events from a single IP may indicate a port scan or automated scanner
+level: WARNING
+tags:
+  - attack.discovery
+  - attack.t1046
+detection:
+  match:
+    event: "generic_event|http_access|disconnect"
+references:
+  - https://attack.mitre.org/techniques/T1046/

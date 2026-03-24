@@ -1,0 +1,12 @@
+id: brute_force_ssh
+title: SSH Brute Force Attempt
+description: Multiple failed SSH login attempts from a single source IP
+level: CRITICAL
+tags:
+  - attack.credential_access
+  - attack.t1110
+detection:
+  match:
+    event: "failed_login"
+references:
+  - https://attack.mitre.org/techniques/T1110/

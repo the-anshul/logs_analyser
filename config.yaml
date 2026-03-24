@@ -1,0 +1,56 @@
+# ============================================================
+#  Log Analyser – Configuration File
+#  Edit values here; never hard-code secrets in Python files.
+# ============================================================
+
+# ── Detection Thresholds ────────────────────────────────────
+thresholds:
+  failed_login_brute_force: 5       # alerts if same IP exceeds this count
+  total_attempts_scan: 20           # alerts if total events per IP exceeds this
+  suspicious_hour_start: 0          # 00:00
+  suspicious_hour_end: 5            # 05:00 (inclusive)
+  ml_contamination: 0.05            # IsolationForest contamination ratio (5%)
+  time_window_seconds: 60           # burst detection window
+
+# ── Severity Scoring ────────────────────────────────────────
+scoring:
+  failed_login_weight: 10
+  odd_hour_weight: 15
+  scan_weight: 20
+  threat_intel_weight: 40           # added if AbuseIPDB confidence >= 50
+
+# ── Threat Intelligence ─────────────────────────────────────
+threat_intel:
+  enabled: false                    # set true after adding your API key below
+  abuseipdb_api_key: "YOUR_API_KEY_HERE"
+  cache_ttl_hours: 24               # how long to cache IP lookup results
+
+# ── Geolocation ─────────────────────────────────────────────
+geo:
+  geoip_db_path: "GeoLite2-City.mmdb"   # download from MaxMind, place next to this file
+  fallback_api: true                     # use ip-api.com if DB not found (requires internet)
+
+# ── Alerting ────────────────────────────────────────────────
+alerts:
+  console: true
+  toast_notifications: true         # Windows balloon notifications via plyer
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "youremail@gmail.com"
+    password: "YOUR_APP_PASSWORD"
+    recipient: "admin@yourdomain.com"
+    min_severity: "CRITICAL"        # INFO | WARNING | CRITICAL
+
+# ── Reporting ───────────────────────────────────────────────
+reporting:
+  output_dir: "reports"
+  formats:                          # which format(s) to generate
+    - csv
+    - json
+    - html
+
+# ── Log Parsing ─────────────────────────────────────────────
+parsing:
+  max_lines: 500000                 # safety cap for large files

@@ -1,0 +1,13 @@
+id: suspicious_account_creation
+title: New User Account Created
+description: Windows Event ID 4720 — a new user account was created; may indicate lateral movement or persistence
+level: WARNING
+tags:
+  - attack.persistence
+  - attack.t1136
+detection:
+  match:
+    event: "account_created"
+references:
+  - https://attack.mitre.org/techniques/T1136/
+  - https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventid=4720

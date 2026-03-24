@@ -1,0 +1,11 @@
+pywin32>=306
+python-evtx>=0.7.4
+scikit-learn>=1.4.0
+numpy>=1.26.0
+colorama>=0.4.6
+plyer>=2.1.0
+pyyaml>=6.0.1
+requests>=2.31.0
+geoip2>=4.8.0
+PyQt6>=6.6.0
+pyqtgraph>=0.13.7

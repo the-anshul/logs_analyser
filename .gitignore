@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Data & Reports
+reports/
+*.log
+*.evtx
+threat_intel_cache.json
+blocklist.json
+firewall_rules.txt
+analysis_report.csv
+GeoLite2-City.mmdb
+
+# IDEs
+.vscode/
+.idea/
+.project
+.pydevproject
+
+# OS
+Thumbs.db
+Desktop.ini
